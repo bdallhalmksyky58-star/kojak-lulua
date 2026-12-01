@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كوجاك اللؤلؤة</title>
+<style>
+:root{--bg:#070b12;--bg2:#0b0f17;--card:#131926;--card2:#0f1521;--line:#232c3d;--tx:#e8edf5;--mut:#9aa7ba;--pu:#8b5cf6;--cy:#22d3ee;--gr:#34d399;--am:#fbbf24;--rd:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.22),transparent 60%),radial-gradient(700px 400px at 5% 10%,rgba(34,211,238,.14),transparent 60%),var(--bg);color:var(--tx);min-height:100vh;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header{padding:48px 0 28px;text-align:center}
+.logo{width:110px;height:110px;border-radius:50%;margin:0 auto 14px;display:block;object-fit:cover;box-shadow:0 0 40px rgba(139,92,246,.45)}.hero{width:100%;border-radius:18px;border:1px solid var(--line);display:block;margin-top:8px}
+h1{font-size:34px;font-weight:800;background:linear-gradient(90deg,var(--cy),var(--pu));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin-top:6px}
+.tag{display:inline-block;margin-top:14px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--gr);font-size:14px;background:var(--card2)}
+h2{font-size:20px;margin:26px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.p .im{aspect-ratio:1/1;background:var(--card2);display:grid;place-items:center;font-size:44px;color:var(--mut);cursor:pointer}
+.p .im img{width:100%;height:100%;object-fit:cover;display:block}
+.p .b{padding:10px 12px 12px}
+.p .n{font-weight:700}
+.p .pr{margin-top:4px;color:var(--gr);font-weight:800;font-size:18px}
+.p .pr small{color:var(--mut);font-weight:400;font-size:12px}
+.p .d{color:var(--mut);font-size:13px;margin-top:2px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--pu),#6d4de0);text-decoration:none;text-align:center}
+.btn.g{background:linear-gradient(135deg,#10b981,var(--gr));color:#04130d}
+.btn.o{background:transparent;border:1px solid var(--line);color:var(--tx)}
+.btn.r{background:transparent;border:1px solid var(--rd);color:var(--rd)}
+.btn.s{padding:6px 10px;font-size:13px}
+.empty{text-align:center;color:var(--mut);padding:40px 10px;border:1px dashed var(--line);border-radius:16px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:36px 0 40px}
+footer a{color:var(--cy);cursor:pointer;text-decoration:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:20px 0}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px;font:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.msg{margin-top:10px;font-size:14px}
+.ok{color:var(--gr)}.er{color:var(--rd)}
+.pv{max-width:140px;border-radius:10px;margin-top:8px;display:block}
+.a{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:9}
+#lb img{max-width:94vw;max-height:90vh;border-radius:12px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" id="logoImg" alt="شعار كوجاك اللؤلؤة">
+<h1 id="shopName">كوجاك اللؤلؤة</h1>
+<div class="sub">مصنع كوجاك اللؤلؤة · منتجات كوجاك شوكولاتة</div>
+<div class="sub" style="margin-top:6px">أصحاب الشركة: هاني لطفي وعادل عزت</div>
+<div class="tag">الأسعار والصور بتتحدث من الإدارة</div>
+</header>
+
+<img class="hero" id="heroImg" alt="إعلان منتجات كوجاك اللؤلؤة">
+<h2>المنتجات</h2>
+<div id="list" class="grid"></div>
+<div id="empty" class="empty hide">المنتجات هتظهر هنا قريب إن شاء الله</div>
+
+<section id="admin" class="panel hide">
+<h2 style="margin-top:0">لوحة المشرف</h2>
+<div id="login">
+<label>الإيميل</label>
+<input id="em" type="email" autocomplete="username" dir="ltr" placeholder="email@example.com">
+<label>الباسورد</label>
+<input id="pw" type="password" autocomplete="current-password" dir="ltr">
+<div class="row"><button class="btn" id="go">دخول</button><button class="btn o hide" id="signup">إنشاء حساب مشرف جديد</button></div>
+<div class="sub hide" id="slots" style="font-size:12px;margin-top:8px"></div>
+<div class="msg er" id="lmsg"></div>
+</div>
+<div id="tools" class="hide">
+<h3 style="margin:6px 0">صورة الإعلان الرئيسية</h3>
+<label class="btn o" for="hf" id="hpick" style="display:block;margin:0;color:var(--tx);font-size:16px">اختيار صورة الإعلان</label><input id="hf" type="file" accept="image/*" style="display:none">
+<div class="row"><button class="btn g s" id="hsave">حفظ صورة الإعلان</button></div>
+<div class="msg" id="hmsg"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h3 style="margin:6px 0" id="formTitle">إضافة منتج</h3>
+<label>اسم المنتج</label><input id="fn" placeholder="مثال: علبة كوجاك كبيرة">
+<label>السعر (جنيه)</label><input id="fp" inputmode="decimal" placeholder="مثال: 120">
+<label>وصف قصير (اختياري)</label><input id="fd" placeholder="مثال: ١٠ قطع">
+<label>الصورة</label><label class="btn o" for="ff" id="pick" style="display:block;margin:0;color:var(--tx);font-size:16px">اختيار صورة من الجاليري</label><input id="ff" type="file" accept="image/*" style="display:none">
+<img id="pv" class="pv hide" alt="">
+<div class="row"><button class="btn g" id="add">إضافة المنتج</button><button class="btn o hide" id="cancel">إلغاء التعديل</button></div>
+<div class="msg" id="msg"></div>
+<div class="row"><button class="btn r s" id="logout">تسجيل خروج</button></div>
+
+</div>
+</section>
+
+<footer>منشئ المنصة: المكسيكي · <a id="adminLink">دخول المشرف</a></footer>
+</div>
+<div id="lb"><img id="lbi" alt=""></div>
+
+<script src="config.js"></script>
+<script src="logo.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var CFG=window.FBCONF||null
+function R(s){return s}
+$('logoImg').src=window.LOGO||'';$('heroImg').style.display='none';
+var ITEMS=[],EDIT=null,AUTH=null,REMOTE=false;
+var FS=CFG?'https://firestore.googleapis.com/v1/projects/'+CFG.projectId+'/databases/(default)/documents':'';
+function say(t,ok){var m=$('msg');m.textContent=t;m.className='msg '+(ok?'ok':'er')}
+function render(){
+ var l=$('list');l.innerHTML='';
+ ITEMS.forEach(function(it){
+  var c=document.createElement('div');c.className='p';
+  var im=document.createElement('div');im.className='im';
+  var src=R(it.image);
+  if(src){var g=document.createElement('img');g.loading='lazy';g.alt=it.name;g.src=src;im.appendChild(g);im.onclick=function(){$('lbi').src=src;$('lb').style.display='grid'}}else im.textContent='🍯';
+  var b=document.createElement('div');b.className='b';
+  var n=document.createElement('div');n.className='n';n.textContent=it.name;b.appendChild(n);
+  if(it.desc){var d=document.createElement('div');d.className='d';d.textContent=it.desc;b.appendChild(d)}
+  var p=document.createElement('div');p.className='pr';
+  if(it.price!==''&&it.price!=null){p.textContent=it.price+' ';var s=document.createElement('small');s.textContent='جنيه';p.appendChild(s)}else{p.textContent='السعر قريباً';p.style.fontSize='14px';p.style.color='var(--am)'}
+  b.appendChild(p);
+  if(AUTH){
+   var a=document.createElement('div');a.className='a';
+   var e1=document.createElement('button');e1.className='btn o s';e1.textContent='تعديل';
+   e1.onclick=function(){EDIT=it;$('fn').value=it.name||'';$('fp').value=it.price||'';$('fd').value=it.desc||'';$('ff').value='';
+    var pv=$('pv');if(src){pv.src=src;pv.classList.remove('hide')}else pv.classList.add('hide');
+    $('pick').textContent='تغيير الصورة (اختياري)';$('formTitle').textContent='تعديل المنتج';$('add').textContent='حفظ التعديل';$('cancel').classList.remove('hide');$('admin').scrollIntoView({behavior:'smooth'})};
+   var e2=document.createElement('button');e2.className='btn r s';e2.textContent='حذف';
+   e2.onclick=function(){if(!confirm('تحذف المنتج؟'))return;
+    call('DELETE','/products/'+it.id).then(function(){ITEMS=ITEMS.filter(function(x){return x!==it});render();say('تم الحذف ✅',true)}).catch(fail)};
+   a.appendChild(e1);a.appendChild(e2);b.appendChild(a);
+  }
+  c.appendChild(im);c.appendChild(b);l.appendChild(c);
+ });
+ $('empty').classList.toggle('hide',ITEMS.length>0);
+}
+function fields(o){return {fields:{name:{stringValue:o.name},price:{stringValue:o.price},desc:{stringValue:o.desc},image:{stringValue:o.image},ts:{integerValue:String(o.ts)}}}}
+function fromDoc(d){var f=d.fields||{},g=function(k){return f[k]&&f[k].stringValue||''};
+ return {id:d.name.split('/').pop(),name:g('name'),price:g('price'),desc:g('desc'),image:g('image'),ts:Number(f.ts&&f.ts.integerValue||0)}}
+function fail(e){var m=String(e&&e.message||e);say(/403|401/.test(m)?'مفيش صلاحية للحفظ. اتأكد إنك داخل بحساب المشرف.':'فشل الحفظ ('+m+')',false)}
+function token(){
+ if(AUTH&&AUTH.exp>Date.now()+60000)return Promise.resolve(AUTH.idToken);
+ return fetch('https://securetoken.googleapis.com/v1/token?key='+CFG.apiKey,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AUTH.rt)}).then(function(r){if(!r.ok)throw new Error('session '+r.status);return r.json()}).then(function(j){AUTH.idToken=j.id_token;AUTH.uid=j.user_id||AUTH.uid;AUTH.rt=j.refresh_token||AUTH.rt;AUTH.exp=Date.now()+Number(j.expires_in)*1000;try{localStorage.setItem('kj_rt',AUTH.rt)}catch(e){}return AUTH.idToken});
+}
+function call(method,path,body){
+ return token().then(function(tk){
+  return fetch(FS+path,{method:method,headers:{'Authorization':'Bearer '+tk,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+ }).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});
+}
+function setHero(h){var e=$('heroImg');if(h){e.src=h;e.style.display='block'}else{e.style.display='none'}}
+function load(){
+ if(!CFG){ITEMS=[];render();return Promise.resolve()}
+ fetch(FS+'/settings/site').then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.fields&&d.fields.hero)setHero(d.fields.hero.stringValue)}).catch(function(){});
+ return fetch(FS+'/products?pageSize=300').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
+  ITEMS=(j.documents||[]).map(fromDoc).sort(function(a,b){return a.ts-b.ts});render();
+ }).catch(function(){ITEMS=[];render()});
+}
+function shrink(file,M){
+ return new Promise(function(res,rej){
+  var img=new Image(),u=URL.createObjectURL(file);
+  img.onload=function(){
+   var s=Math.min(1,M/Math.max(img.width,img.height)),c=document.createElement('canvas');
+   c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+   c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+   res(c.toDataURL('image/jpeg',M>800?0.8:0.75));URL.revokeObjectURL(u);
+  };
+  img.onerror=function(){rej(new Error('img'))};img.src=u;
+ });
+}
+function resetForm(){$('pick').textContent='اختيار صورة من الجاليري';EDIT=null;$('fn').value='';$('fp').value='';$('fd').value='';$('ff').value='';$('pv').classList.add('hide');$('formTitle').textContent='إضافة منتج';$('add').textContent='إضافة المنتج';$('cancel').classList.add('hide')}
+function counter(){
+ return fetch(FS+'/meta/counter').then(function(r){if(r.status==404)return 0;if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){return j&&j.fields&&j.fields.n?Number(j.fields.n.integerValue):0});
+}
+function showSlots(n){
+ var open=n<3;$('signup').classList.toggle('hide',!open);
+ var s=$('slots');s.classList.toggle('hide',!open);s.textContent='فاضل '+(3-n)+' من 3 حسابات مشرف';
+}
+function enter(){
+ $('admin').classList.remove('hide');$('login').classList.add('hide');$('tools').classList.remove('hide');load();
+}
+function isAdmin(){return call('GET','/admins/'+AUTH.uid).then(function(){return true},function(e){if(/404/.test(String(e.message)))return false;throw e})}
+function signOutUi(msg){AUTH=null;try{localStorage.removeItem('kj_rt')}catch(e){}$('lmsg').textContent=msg||''}
+function enroll(){
+ var base='projects/'+CFG.projectId+'/databases/(default)/documents',tries=0;
+ var attempt=function(){
+  return counter().then(function(k){
+   if(k>=3)throw new Error('closed');
+   var body={writes:[{update:{name:base+'/admins/'+AUTH.uid,fields:{ts:{integerValue:String(Date.now())}}},currentDocument:{exists:false}},{update:{name:base+'/meta/counter',fields:{n:{integerValue:String(k+1)}}}}]};
+   return token().then(function(tk){return fetch('https://firestore.googleapis.com/v1/'+base+':commit',{method:'POST',headers:{'Authorization':'Bearer '+tk,'Content-Type':'application/json'},body:JSON.stringify(body)})}).then(function(r){
+    if(r.ok)return true;
+    if((r.status==403||r.status==409||r.status==400)&&++tries<4)return attempt();
+    throw new Error(r.status);
+   });
+  });
+ };
+ return attempt();
+}
+function afterAuth(x,justSignedUp){
+ AUTH={idToken:x.idToken,uid:x.localId,rt:x.refreshToken,exp:Date.now()+Number(x.expiresIn)*1000};
+ return isAdmin().then(function(ok){
+  if(ok)return true;
+  return counter().then(function(n){
+   if(n>=3)throw new Error('closed');
+   return enroll().then(function(){return true});
+  });
+ }).then(function(){try{localStorage.setItem('kj_rt',AUTH.rt)}catch(e){}$('pw').value='';enter()}).catch(function(e){
+  signOutUi(String(e.message)=='closed'?'التسجيل اتقفل. الحساب ده مش مشرف.':'مقدرناش نكمل ('+e.message+'). جرب تاني.');
+  counter().then(showSlots).catch(function(){});
+ });
+}
+function authCall(kind,email,pw){
+ return fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+kind+'?key='+CFG.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pw,returnSecureToken:true})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.error&&j.error.message||'bad');return j})});
+}
+function doLogin(email,pw){
+ $('lmsg').textContent='';
+ return authCall('signInWithPassword',email,pw).then(function(j){return afterAuth(j)},function(){$('lmsg').textContent='الإيميل أو الباسورد غلط'});
+}
+function doSignup(email,pw){
+ $('lmsg').textContent='';
+ if(pw.length<6){$('lmsg').textContent='الباسورد لازم 6 حروف أو أرقام على الأقل';return Promise.resolve()}
+ return counter().then(function(n){
+  if(n>=3){showSlots(n);throw new Error('closed')}
+  return authCall('signUp',email,pw);
+ }).then(function(j){return afterAuth(j,true)},function(e){
+  var m=String(e.message);
+  $('lmsg').textContent=m=='closed'?'التسجيل اتقفل.':/EMAIL_EXISTS/.test(m)?'الإيميل ده متسجل، اضغط دخول':/INVALID_EMAIL/.test(m)?'الإيميل مش مظبوط':'مقدرناش ننشئ الحساب ('+m+')';
+ });
+}
+$('adminLink').onclick=function(){$('admin').classList.remove('hide');$('admin').scrollIntoView({behavior:'smooth'});if(!CFG){$('lmsg').textContent='اللوحة لسه متفعلتش (الإعداد ناقص)'}else counter().then(showSlots).catch(function(){})};
+$('go').onclick=function(){if(!CFG){$('lmsg').textContent='اللوحة لسه متفعلتش (الإعداد ناقص)';return}var e=$('em').value.trim(),p=$('pw').value;if(e&&p)doLogin(e,p)};
+$('signup').onclick=function(){var e=$('em').value.trim(),p=$('pw').value;if(e&&p)doSignup(e,p);else $('lmsg').textContent='اكتب الإيميل والباسورد'};
+$('logout').onclick=function(){AUTH=null;try{localStorage.removeItem('kj_rt')}catch(e){}location.reload()};
+$('ff').onchange=function(){var f=this.files[0];if(!f)return;$('pick').textContent='تم اختيار الصورة ✔';var p=$('pv');p.src=URL.createObjectURL(f);p.classList.remove('hide')};
+$('cancel').onclick=resetForm;
+$('hf').onchange=function(){if(this.files[0])$('hpick').textContent='تم اختيار الصورة ✔'};
+$('hsave').onclick=function(){var f=$('hf').files[0],m=$('hmsg');if(!f){m.textContent='اختار صورة الأول';m.className='msg er';return}
+ m.textContent='جاري الحفظ...';m.className='msg ok';
+ shrink(f,1000).then(function(img){return call('PATCH','/settings/site?updateMask.fieldPaths=hero',{fields:{hero:{stringValue:img}}}).then(function(){setHero(img);m.textContent='تم حفظ صورة الإعلان ✅';$('hpick').textContent='اختيار صورة الإعلان';$('hf').value=''})}).catch(function(e){m.textContent=/403|401/.test(String(e.message))?'مفيش صلاحية للحفظ':'فشل الحفظ ('+e.message+')';m.className='msg er'})};
+$('add').onclick=function(){
+ var name=$('fn').value.trim(),f=$('ff').files[0];
+ if(!name){say('اكتب اسم المنتج',false);return}
+ var btn=this,editing=EDIT;btn.disabled=true;say('جاري الحفظ...',true);
+ (f?shrink(f,800):Promise.resolve(editing?editing.image:'')).then(function(img){
+  var o={name:name,price:$('fp').value.trim(),desc:$('fd').value.trim(),image:img,ts:editing?editing.ts:Date.now()};
+  if(editing){
+   var mask='&updateMask.fieldPaths=name&updateMask.fieldPaths=price&updateMask.fieldPaths=desc&updateMask.fieldPaths=image';
+   return call('PATCH','/products/'+editing.id+'?x=1'+mask,fields(o)).then(function(){Object.assign(editing,o);say('تم حفظ التعديل ✅',true)});
+  }
+  return call('POST','/products',fields(o)).then(function(d){o.id=d.name.split('/').pop();ITEMS.push(o);say('تمت إضافة المنتج ✅',true)});
+ }).then(function(){render();resetForm()}).catch(fail).then(function(){btn.disabled=false});
+};
+$('lb').onclick=function(){this.style.display='none'};
+load().then(function(){
+ var rt=null;try{rt=localStorage.getItem('kj_rt')}catch(e){}
+ if(CFG&&rt){AUTH={rt:rt,exp:0};token().then(function(){return isAdmin()}).then(function(ok){if(ok)enter();else signOutUi('')}).catch(function(){AUTH=null;try{localStorage.removeItem('kj_rt')}catch(e){}})}
+});
+})();
+</script>
+</body>
+</html>
